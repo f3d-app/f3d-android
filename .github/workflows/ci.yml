@@ -78,7 +78,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: x86_64
           profile: ${{ matrix.profile }}
-          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim
           script: ./gradlew connectedAndroidTest --info
           working-directory: ${{github.workspace}}/source
 
