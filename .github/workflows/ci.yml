@@ -71,14 +71,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      # Using lavapipe (Mesa) is very important, the default GPU backend is broken
+      # Using swiftshader (software renderer) is very important, the default GPU backend is broken
+      # lavapipe (Mesa) is another software renderer, but it's currently unstable in the CI
       - name: Run tests
         uses: reactivecircus/android-emulator-runner@v2.38.0
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
           profile: ${{ matrix.profile }}
-          emulator-options: -no-window -gpu lavapipe -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim
           script: ./gradlew connectedAndroidTest --info
           working-directory: ${{github.workspace}}/source
 
