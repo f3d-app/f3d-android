@@ -167,7 +167,6 @@ for arch in "${ARCHS[@]}"; do
 
     CONFIG_CMD="cmake -S /src -B /src/build-${arch} \
         -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_MODULE_PATH=/depends/lib/cmake/OpenVDB \
         -DF3D_MODULE_EXR=ON \
         -DF3D_MODULE_CLIP=OFF \
         -DF3D_MODULE_MESHOPT=ON \
